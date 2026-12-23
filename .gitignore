@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.bak
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.tar.gz
+*.zip
+PUBLIC-INSPECTION-RELEASE/

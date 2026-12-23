@@ -1,0 +1,42 @@
+{
+  "test_id": "SWI-HANDOVER-001",
+  "mode": "SIMULATION",
+  "checks": [
+    {
+      "name": "Approval recorded at 16:12",
+      "result": "PASS"
+    },
+    {
+      "name": "Approval unavailable at 16:15",
+      "result": "PASS"
+    },
+    {
+      "name": "Approval available at 16:18",
+      "result": "PASS"
+    },
+    {
+      "name": "Approval predates handover",
+      "result": "PASS"
+    },
+    {
+      "name": "Handover predates availability",
+      "result": "PASS"
+    },
+    {
+      "name": "Three-minute evidence gap",
+      "result": "PASS"
+    },
+    {
+      "name": "Release authorization not established at 16:15",
+      "result": "PASS"
+    },
+    {
+      "name": "No retrospective knowledge mutation",
+      "result": "PASS"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "release_authorized_at_1615": "NOT_ESTABLISHED",
+  "production_authorized": "NO"
+}

@@ -1,0 +1,3 @@
+SOURCE_VERSION=v1.2
+SOURCE_SHA256=fa9ef3da24ead9ae0ecab9cb7fec40ffc053acbc77fbb90fb8c120d6cbcb7b4c
+COPY_SHA256=fa9ef3da24ead9ae0ecab9cb7fec40ffc053acbc77fbb90fb8c120d6cbcb7b4c

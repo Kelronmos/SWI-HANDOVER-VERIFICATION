@@ -1,0 +1,69 @@
+{
+  "test_id": "SWI-HANDOVER-002",
+  "mode": "SIMULATION",
+  "decision_time": "16:15",
+  "payroll_approval_available": false,
+  "independent_authorization_policy": "Accept only when every required condition is verified true",
+  "cases": [
+    {
+      "test": "All independent authorization conditions valid",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "test": "Issuer lacks authority",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Release does not match",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Time window does not cover 16:15",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Authorization expired",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Authorization revoked",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Evidence not verified",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Unknown issuer authority",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "test": "Unknown revocation status",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "independent_authorization_result": "PERMIT_IN_SIMULATION",
+  "unknown_condition_policy": "HOLD",
+  "production_authorized": "NO",
+  "sealed": "NO"
+}

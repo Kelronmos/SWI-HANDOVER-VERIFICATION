@@ -1,0 +1,30 @@
+{
+  "package": "SWI-HANDOVER-REPORT-PACKAGE",
+  "mode": "SIMULATION",
+  "generated_utc": "2026-12-23T20:01:42.068567+00:00",
+  "file_sha256": {
+    "test-001.json": "329a8679d89ecf4363c086ace504b74a794f20d4e8b0fc2313289792316651a2",
+    "test-001.py": "ecbad48a017dbce46d34aa7fba6dd3c3a70b5394dcd1e798f27900aedffd0282",
+    "evidence/test-001/result.json": "7cffd666e78cdaab0f66d7f9ad1dd8c65cb10880cfdd4a3f313d98cdc25df518",
+    "evidence/test-001/result.sha256": "004d0cda7ccc4ea7d154fa9dd0868c64fbedb08c5fa2391be2b1a4d603892501",
+    "evidence/test-002/test-002.py": "6f1e040de0656869e9fce0145a0c35b6fbca6fb22fdfce0ebc9cec91104e2846",
+    "evidence/test-002/result.json": "88f581408067c5f537c11af16c07a3c6f709b588a308fbcd61194430f32c1bde",
+    "evidence/test-002/result.sha256": "92ff38e57dcc3f24f84cdced98f427ebce5d91a30b9014116304b0d9593630d8"
+  },
+  "tests": {
+    "test_001": {
+      "passed": 8,
+      "failed": 0
+    },
+    "test_002": {
+      "passed": 9,
+      "failed": 0
+    }
+  },
+  "total_passed": 17,
+  "total_failed": 0,
+  "implemented": "NOT_ESTABLISHED",
+  "proven": "NOT_ESTABLISHED",
+  "sealed": "NO",
+  "production_authorized": "NO"
+}
