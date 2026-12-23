@@ -1,0 +1,68 @@
+{
+  "system": "SWI-HANDOVER-ENGINE",
+  "version": "1.0.0-reference",
+  "mode": "LOCAL_VERIFICATION",
+  "tests": [
+    {
+      "test": "Valid independently approved authorization",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Late evidence cannot authorize earlier decision",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Unauthorized issuer rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Scope mismatch rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JOE human approval required",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "PERMIT decision receives authenticated runtime envelope",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "ALITA admits one execution intent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Nonce replay rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Records survive engine restart",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Production adapter fails closed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Audit tampering detected",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "implemented": "REFERENCE_ENGINE_CREATED",
+  "production_integration": "NOT_CONNECTED",
+  "production_authorized": "NO",
+  "sealed": "NO"
+}

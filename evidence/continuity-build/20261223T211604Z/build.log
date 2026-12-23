@@ -1,0 +1,103 @@
+
+===== PYTHON SYNTAX =====
+RESULT: PASS
+
+===== V1.3 ENGINE SELF-TEST =====
+{
+  "system": "SWI-HANDOVER-ENGINE",
+  "version": "1.0.0-reference",
+  "mode": "LOCAL_VERIFICATION",
+  "tests": [
+    {
+      "test": "Valid independently approved authorization",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Late evidence cannot authorize earlier decision",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Unauthorized issuer rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Scope mismatch rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JOE human approval required",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "PERMIT decision receives authenticated runtime envelope",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "ALITA admits one execution intent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Nonce replay rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Records survive engine restart",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Production adapter fails closed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Audit tampering detected",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "implemented": "REFERENCE_ENGINE_CREATED",
+  "production_integration": "NOT_CONNECTED",
+  "production_authorized": "NO",
+  "sealed": "NO"
+}
+RESULT: PASS
+
+===== UNIT TEST DISCOVERY =====
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.695s
+
+OK
+RESULT: PASS
+
+===== CEK SCORING TESTS =====
+test_assessment_hash_detects_missing_hash (__main__.TestCEKScoring.test_assessment_hash_detects_missing_hash) ... ok
+test_assessment_hash_detects_tampering (__main__.TestCEKScoring.test_assessment_hash_detects_tampering) ... ok
+test_boolean_and_integer_are_not_equal (__main__.TestCEKScoring.test_boolean_and_integer_are_not_equal) ... ok
+test_critical_mismatch_cannot_be_hidden_by_low_score (__main__.TestCEKScoring.test_critical_mismatch_cannot_be_hidden_by_low_score) ... ok
+test_each_critical_dimension_forces_hold (__main__.TestCEKScoring.test_each_critical_dimension_forces_hold) ... ok
+test_evidence_hash_present (__main__.TestCEKScoring.test_evidence_hash_present) ... ok
+test_missing_dimension_is_unknown (__main__.TestCEKScoring.test_missing_dimension_is_unknown) ... ok
+test_noncritical_drift_requires_policy_review (__main__.TestCEKScoring.test_noncritical_drift_requires_policy_review) ... ok
+test_unverified_dimension_is_unknown (__main__.TestCEKScoring.test_unverified_dimension_is_unknown) ... ok
+test_zero_drift (__main__.TestCEKScoring.test_zero_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK
+RESULT: PASS
+
+===== GIT DIFF CHECK =====
+RESULT: PASS
