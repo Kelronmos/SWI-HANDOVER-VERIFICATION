@@ -84,7 +84,7 @@ class TestAdmissionRevalidation(unittest.TestCase):
         self.temp.cleanup()
 
     def mutate_grant(self, key, value):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             facts = json.loads(c.execute(
                 "SELECT facts_json FROM authorizations WHERE grant_id=?",
                 ("G-001",)
@@ -104,7 +104,7 @@ class TestAdmissionRevalidation(unittest.TestCase):
                 "N" * 48
             )
 
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             nonce_count = c.execute(
                 "SELECT COUNT(*) FROM consumed_nonces"
             ).fetchone()[0]
@@ -165,7 +165,7 @@ class TestAdmissionRevalidation(unittest.TestCase):
                 self.decision["decision_id"], "team-A", nonce
             )
 
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             self.assertEqual(
                 c.execute("SELECT COUNT(*) FROM consumed_nonces").fetchone()[0],
                 1

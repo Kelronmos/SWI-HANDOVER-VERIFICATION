@@ -36,6 +36,7 @@
 # END SWI GOVERNANCE SPINE
 
 import tempfile
+from contextlib import closing
 import unittest
 from pathlib import Path
 
@@ -172,10 +173,11 @@ class TestS9Ledger(unittest.TestCase):
         self.assertTrue(self.ledger.verify_audit())
 
     def test_audit_tampering_detected(self):
-        with self.ledger.connect() as c:
-            c.execute(
-                "UPDATE s9_events SET event_json='{}' WHERE seq=1"
-            )
+        with closing(self.ledger.connect()) as c:
+            with c:
+                c.execute(
+                    "UPDATE s9_events SET event_json='{}' WHERE seq=1"
+                )
         self.assertFalse(self.ledger.verify_audit())
 
 

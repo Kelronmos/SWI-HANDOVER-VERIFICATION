@@ -6,6 +6,7 @@ import uuid
 import hashlib
 import secrets
 import sqlite3
+from contextlib import contextmanager
 import tempfile
 from pathlib import Path
 from datetime import datetime, timezone
@@ -44,8 +45,17 @@ class HandoverEngine:
         c.execute("PRAGMA busy_timeout=15000")
         return c
 
+    @contextmanager
+    def managed_connection(self):
+        c = self.connect()
+        try:
+            with c:
+                yield c
+        finally:
+            c.close()
+
     def initialize(self):
-        with self.connect() as c:
+        with self.managed_connection() as c:
             c.execute("PRAGMA journal_mode=WAL")
             c.executescript("""
             CREATE TABLE IF NOT EXISTS authorizations (
@@ -219,7 +229,7 @@ class HandoverEngine:
 
         captured_at = datetime.now(timezone.utc).isoformat()
 
-        with self.connect() as c:
+        with self.managed_connection() as c:
             c.execute("BEGIN IMMEDIATE")
 
             row = c.execute(
@@ -281,8 +291,11 @@ class HandoverEngine:
     def verify_decision_binding(self, decision_id, connection=None):
         """Verify envelope integrity against current DB and runtime state."""
         if connection is None:
-            with self.connect() as c:
+            c = self.connect()
+            try:
                 return self.verify_decision_binding(decision_id, c)
+            finally:
+                c.close()
 
         row = connection.execute(
             """SELECT binding_json,binding_hash,binding_mac
@@ -343,7 +356,7 @@ class HandoverEngine:
         if facts.get("revoked_at") is not None:
             utc(facts["revoked_at"])
 
-        with self.connect() as c:
+        with self.managed_connection() as c:
             c.execute(
                 "INSERT INTO authorizations VALUES(?,?)",
                 (grant_id, canonical(facts))
@@ -356,7 +369,7 @@ class HandoverEngine:
 
     def decide(self, grant_id, actor, action, scope, decision_at):
         at = utc(decision_at)
-        with self.connect() as c:
+        with self.managed_connection() as c:
             row = c.execute(
                 "SELECT facts_json FROM authorizations WHERE grant_id=?",
                 (grant_id,)
@@ -604,7 +617,7 @@ class HandoverEngine:
             c.close()
 
     def verify_audit(self):
-        with self.connect() as c:
+        with self.managed_connection() as c:
             rows = c.execute(
                 "SELECT * FROM audit_events ORDER BY seq"
             ).fetchall()

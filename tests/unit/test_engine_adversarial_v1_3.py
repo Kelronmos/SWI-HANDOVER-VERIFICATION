@@ -89,7 +89,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
         self.temp.cleanup()
 
     def counts(self):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             nonce_count = c.execute(
                 "SELECT COUNT(*) FROM consumed_nonces"
             ).fetchone()[0]
@@ -113,14 +113,14 @@ class TestV13AdversarialAdmission(unittest.TestCase):
         }
         self.assertIn(column, allowed)
 
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             c.execute(
                 f"UPDATE decisions SET {column}=? WHERE decision_id=?",
                 (value, self.decision_id)
             )
 
     def mutate_grant(self, key, value):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             row = c.execute(
                 "SELECT facts_json FROM authorizations WHERE grant_id=?",
                 ("G-001",)
@@ -136,7 +136,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
             )
 
     def test_missing_binding_rejected(self):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             c.execute(
                 "DELETE FROM device_runtime_bindings WHERE decision_id=?",
                 (self.decision_id,)
@@ -144,7 +144,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
         self.assert_rejected_without_side_effects()
 
     def test_binding_json_tampering_rejected(self):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             c.execute(
                 """UPDATE device_runtime_bindings
                    SET binding_json=? WHERE decision_id=?""",
@@ -153,7 +153,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
         self.assert_rejected_without_side_effects()
 
     def test_binding_hash_tampering_rejected(self):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             c.execute(
                 """UPDATE device_runtime_bindings
                    SET binding_hash=? WHERE decision_id=?""",
@@ -162,7 +162,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
         self.assert_rejected_without_side_effects()
 
     def test_binding_mac_tampering_rejected(self):
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             c.execute(
                 """UPDATE device_runtime_bindings
                    SET binding_mac=? WHERE decision_id=?""",
@@ -228,7 +228,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
         second_id = second["decision_id"]
         self.engine.create_decision_binding(second_id)
 
-        with self.engine.connect() as c:
+        with self.engine.managed_connection() as c:
             first_binding = c.execute(
                 """SELECT binding_json,binding_hash,binding_mac,captured_at
                    FROM device_runtime_bindings WHERE decision_id=?""",
