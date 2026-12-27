@@ -265,7 +265,7 @@ class TestV13AdversarialAdmission(unittest.TestCase):
             self.decision_id, "team-A", "V" * 48
         )
 
-        self.assertEqual(result["status"], "READY_FOR_ADAPTER")
+        self.assertEqual(result["status"], "ADMISSION_RECORDED_NO_EXECUTION")
         self.assertTrue(result["authorization_revalidated"])
         self.assertEqual(result["external_execution"], "NOT_PERFORMED")
         self.assertEqual(self.counts(), (1, 1))

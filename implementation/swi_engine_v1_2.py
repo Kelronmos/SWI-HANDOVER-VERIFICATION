@@ -343,7 +343,7 @@ class HandoverEngine:
                     intent_id,
                     decision_id,
                     nonce_hash,
-                    "READY_FOR_ADAPTER",
+                    "ADMISSION_RECORDED_NO_EXECUTION",
                     now
                 )
             )
@@ -353,7 +353,7 @@ class HandoverEngine:
                 "intent_id": intent_id,
                 "decision_id": decision_id,
                 "nonce_hash": nonce_hash,
-                "status": "READY_FOR_ADAPTER",
+                "status": "ADMISSION_RECORDED_NO_EXECUTION",
                 "authorization_revalidated": True
             })
 
@@ -361,7 +361,7 @@ class HandoverEngine:
 
             return {
                 "intent_id": intent_id,
-                "status": "READY_FOR_ADAPTER",
+                "status": "ADMISSION_RECORDED_NO_EXECUTION",
                 "authorization_revalidated": True,
                 "external_execution": "NOT_PERFORMED"
             }
@@ -498,7 +498,7 @@ def self_test(output):
             good["decision_id"], "team-A", nonce
         )
         record("ALITA admits one execution intent",
-               intent["status"] == "READY_FOR_ADAPTER")
+               intent["status"] == "ADMISSION_RECORDED_NO_EXECUTION")
 
         replay_rejected = False
         try:

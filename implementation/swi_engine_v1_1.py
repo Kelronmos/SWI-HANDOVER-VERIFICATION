@@ -238,7 +238,7 @@ class HandoverEngine:
                 "INSERT INTO execution_intents VALUES(?,?,?,?,?)",
                 (
                     intent_id, decision_id, nonce_hash,
-                    "READY_FOR_ADAPTER", now
+                    "ADMISSION_RECORDED_NO_EXECUTION", now
                 )
             )
             self.audit(c, {
@@ -246,12 +246,12 @@ class HandoverEngine:
                 "intent_id": intent_id,
                 "decision_id": decision_id,
                 "nonce_hash": nonce_hash,
-                "status": "READY_FOR_ADAPTER"
+                "status": "ADMISSION_RECORDED_NO_EXECUTION"
             })
             c.commit()
             return {
                 "intent_id": intent_id,
-                "status": "READY_FOR_ADAPTER",
+                "status": "ADMISSION_RECORDED_NO_EXECUTION",
                 "external_execution": "NOT_PERFORMED"
             }
         except Exception:
@@ -386,7 +386,7 @@ def self_test(output):
             good["decision_id"], "team-A", nonce
         )
         record("ALITA admits one execution intent",
-               intent["status"] == "READY_FOR_ADAPTER")
+               intent["status"] == "ADMISSION_RECORDED_NO_EXECUTION")
 
         replay_rejected = False
         try:
